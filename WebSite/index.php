@@ -302,17 +302,16 @@
 
 
 	<!-- Start Youtube Area -->
-	<?php if ($YoutubeLink != "") {
-		// Edit Link for video embedding
-		$YoutubeLink = str_replace("watch?v=", "embed/", $YoutubeLink);
-		echo "<section class='services-area section-gap'>
-			<div class='container' style='text-align: center;'>
-				<h3 class='text-heading'>Aftermovie</h3>
-				<div class='video-container'><iframe width='100%' height='100%' src='$YoutubeLink' frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe></div>
-			</div>
-		</section>";
-	}
+	<?php if (!empty($YoutubeLink)) {
+		$videoUrl = str_replace('youtube.com/embed/', 'youtube.com/watch?v=', $YoutubeLink);
 	?>
+	<section class="services-area section-gap">
+		<div class="container text-center">
+			<h3 class="text-heading">Aftermovie</h3>
+			<a class="primary-btn" href="<?= htmlspecialchars($videoUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+		</div>
+	</section>
+	<?php } ?>
 	<!-- End Youtube Area -->					
 
 
@@ -432,7 +431,6 @@
 	<script src="js/vendor/jquery-2.2.4.min.js"></script>
 	<script src="js/popper.min.js"></script>
 	<script src="js/vendor/bootstrap.min.js"></script>
-	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBhOdIF3Y9382fqJYt5I_sswSrEw5eihAA"></script>
 	<script src="js/easing.min.js"></script>
 	<script src="js/hoverIntent.js"></script>
 	<script src="js/superfish.min.js"></script>
